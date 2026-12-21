@@ -829,7 +829,7 @@ export default function MusicSection({
           <p className="mt-5 border-t border-white/8 pt-4 text-sm leading-relaxed text-muted">
             Плеер управляет плейлистом прямо на странице: play и пауза,
             переключение треков и выбор из списка. Все площадки — в меню
-            «Платформы» в шапке сайта.
+            «Где слушать» вверху страницы.
           </p>
         </div>
       </div>
