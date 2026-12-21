@@ -27,13 +27,13 @@ npm run dev
 
 | Путь | Что там |
 | --- | --- |
-| `/` | Hero с портретом, манифест (текстовый разворот), блок «Сейчас» (свежий релиз и «Алхимия души»), соцсети |
-| `/music` | Релиз «Красный капюшон», плеер на 11 треков, треклист, «Паспорт плейлиста», предстоящий релиз «Алхимия души» |
+| `/` | Hero (портрет в кольце гало + текст под ним, без наложений; внизу — кнопка «Слушать музыку» → `/music`), манифест (текстовый разворот), блок «Сейчас» (свежий релиз «Красный капюшон» и предстоящий «Алхимия души»), соцсети |
+| `/music` | Полноширинный плеер на 11 треков (обложка `og-cover.jpg`, play/пауза, переключение, раскрывающийся список треков) и блок «Где слушать» — кнопки площадок с логотипами и названиями (UTM-метки) |
 | `/clips` | Клипы (4 вертикальные заглушки) |
 | `/gallery` | Фотогалерея с лайтбоксом (пока заглушки) |
 | `/about` | «Обо мне»: портрет, манифест, блок «Поддержать» (QR-код и ссылки на чаевые) |
 
-Шапка (`components/SiteNav.tsx`) и футер (`components/SiteFooter.tsx`) общие для всех страниц и подключены в `app/layout.tsx`. В шапке — только разделы сайта; на мобильных — кнопка-бургер с теми же разделами. Выпадающее меню «Где слушать» (`components/PlatformsMenu.tsx`) со всеми площадками находится вверху страницы `/music`, в её шапке; в плеере переходов на площадки нет.
+Шапка (`components/SiteNav.tsx`) и футер (`components/SiteFooter.tsx`) общие для всех страниц и подключены в `app/layout.tsx`. В шапке — только разделы сайта; на мобильных — кнопка-бургер с теми же разделами. Релизы («Красный капюшон» и «Алхимия души») показываются только на главной в блоке «Сейчас», на `/music` дублей нет. Блок «Где слушать» (`components/PlatformLinks.tsx`, логотипы — `components/PlatformIcon.tsx`) находится на `/music` сразу под плеером; в плеере переходов на площадки нет.
 
 ## Где что менять
 
@@ -52,7 +52,7 @@ npm run dev
 - `app/layout.tsx` — общие `metadata`, шрифты, шапка, футер, прогресс скролла, курсор-гало, Метрика.
 - `app/page.tsx`, `app/music/page.tsx`, `app/clips/page.tsx`, `app/gallery/page.tsx`, `app/about/page.tsx` — страницы.
 - `app/globals.css` — дизайн-система: токены `@theme`, базовые стили, утилиты, анимации волн и глитча.
-- `components/` — `SiteNav`, `PlatformsMenu`, `SiteFooter`, `PageHeader`, `MusicSection` (плеер), `ArtImage` (картинка с fallback), `Gallery` (лайтбокс), `HeroBackdrop`, `PlayerWaves`, `Reveal`, `GlitchText`, `HaloCursor`, `ScrollProgress`, `RibbonsCanvas`, `YandexMetrika`.
+- `components/` — `SiteNav`, `PlatformLinks` + `PlatformIcon` (кнопки «Где слушать» с логотипами), `SiteFooter`, `PageHeader`, `MusicSection` (плеер), `ArtImage` (картинка с fallback), `Gallery` (лайтбокс), `HeroBackdrop`, `PlayerWaves`, `Reveal`, `GlitchText`, `HaloCursor`, `ScrollProgress`, `RibbonsCanvas`, `YandexMetrika`.
 - `lib/site.ts` — контент и настройки, `lib/seo.ts` — SEO-хелперы, `lib/fonts.ts` — шрифты.
 
 ## Токены

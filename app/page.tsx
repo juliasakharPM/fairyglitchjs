@@ -124,6 +124,11 @@ export default function HomePage() {
   const upcomingCoverSrc = publicFileExists(upcomingRelease.cover)
     ? upcomingRelease.cover
     : null;
+  const alchemyTelegramUrl = buildUtmLink(
+    socials.telegram.href,
+    "alchemy",
+    "telegram",
+  );
 
   const socialCards = [
     {
@@ -164,11 +169,11 @@ export default function HomePage() {
         {/* HERO */}
         <section id="top" className="relative isolate overflow-hidden">
           {/*
-            Сцена с портретом занимает только верхнюю часть героя:
-            лицо остаётся открытым, а текстовый блок живёт ниже — на тёмном
-            фоне, слегка заходя на растворяющийся край сцены.
+            Двухчастная сцена: сверху — портрет в кольце гало, снизу —
+            текстовый блок на тёмном фоне. Они не накладываются друг на друга,
+            поэтому название и кнопки никогда не перекрывают лицо.
           */}
-          <div className="relative h-[54svh] min-h-[380px] overflow-hidden sm:h-[72svh] sm:min-h-[520px] lg:h-[74svh]">
+          <div className="relative h-[50svh] min-h-[360px] overflow-hidden sm:h-[54svh] sm:min-h-[440px] lg:h-[56svh]">
             <HeroBackdrop />
             <div
               aria-hidden
@@ -179,16 +184,16 @@ export default function HomePage() {
               aria-hidden
               className="absolute inset-x-0 top-0 z-[1] h-24 bg-gradient-to-b from-bg/85 to-transparent sm:h-28"
             />
+            {/* Нижняя вуаль — мягко растворяет сцену в фон страницы */}
             <div
               aria-hidden
-              className="absolute inset-x-0 bottom-0 z-[1] h-44 bg-gradient-to-t from-bg via-bg/75 to-transparent sm:h-60"
+              className="absolute inset-x-0 bottom-0 z-[1] h-36 bg-gradient-to-t from-bg via-bg/70 to-transparent sm:h-48"
             />
+            <RibbonsCanvas className="pointer-events-none absolute inset-0 z-[2] size-full opacity-50" />
           </div>
 
-          <RibbonsCanvas className="pointer-events-none absolute inset-0 z-[2] size-full opacity-60" />
-
-          <div className="relative z-10 mx-auto -mt-16 w-full max-w-7xl px-5 pb-8 sm:-mt-20 sm:px-8 sm:pb-12 lg:-mt-24">
-            <div className="max-w-2xl">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-8 sm:px-8 sm:pb-12 sm:pt-10 lg:pt-12">
+            <div className="max-w-3xl">
               <p className="flex items-center gap-2.5 font-mono text-[9px] uppercase tracking-[0.28em] text-halo/90 sm:text-[10px]">
                 <span
                   aria-hidden
@@ -197,7 +202,7 @@ export default function HomePage() {
                 AI-ARTIST / WORLD WITHOUT A NAME
               </p>
 
-              <h1 className="mt-4 font-display text-[clamp(1.05rem,4.2vw,3.6rem)] font-extrabold uppercase leading-[0.98] text-text sm:mt-5">
+              <h1 className="mt-4 font-display text-[clamp(1.2rem,6vw,3.7rem)] font-extrabold uppercase leading-[0.98] text-text sm:mt-5">
                 <GlitchText
                   text="FAIRYGLITCH.JS"
                   className="-mr-[0.28em] tracking-[0.28em]"
@@ -208,29 +213,35 @@ export default function HomePage() {
                 {siteConfig.tagline}
               </p>
 
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted sm:mt-5 sm:text-base">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:mt-5 sm:text-base">
                 {siteConfig.intro}{" "}
                 <span className="font-mono text-accent" aria-hidden>
                   &gt;&gt;&gt;
                 </span>
               </p>
+            </div>
 
-              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
-                <Link
-                  href="/music"
-                  className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_44px_-14px_rgb(225_29_72/0.85)] transition-all hover:bg-accent/90 hover:shadow-[0_16px_54px_-12px_rgb(225_29_72/0.95)] sm:w-auto"
+            {/* Главный призыв внизу героя: переход на страницу с плеером */}
+            <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                href="/music"
+                className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-accent px-7 py-4 text-sm font-semibold text-white shadow-[0_14px_48px_-14px_rgb(225_29_72/0.9)] transition-all hover:bg-accent/90 hover:shadow-[0_18px_58px_-12px_rgb(225_29_72/1)] sm:w-auto sm:text-base"
+              >
+                <span
+                  aria-hidden
+                  className="grid size-7 shrink-0 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover:scale-110"
                 >
-                  <Play className="size-4 fill-current" aria-hidden />
-                  Слушать
-                </Link>
-                <Link
-                  href="/gallery"
-                  className="glass-card inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-medium text-text transition-colors hover:border-halo/30 hover:text-halo sm:w-auto"
-                >
-                  Смотреть галерею
-                  <ArrowUpRight className="size-4 text-halo" aria-hidden />
-                </Link>
-              </div>
+                  <Play className="ml-0.5 size-3.5 fill-current" />
+                </span>
+                Слушать музыку
+              </Link>
+              <Link
+                href="/gallery"
+                className="glass-card inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-4 text-sm font-medium text-text transition-colors hover:border-halo/30 hover:text-halo sm:w-auto"
+              >
+                Смотреть галерею
+                <ArrowUpRight className="size-4 text-halo" aria-hidden />
+              </Link>
             </div>
 
             <div className="mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/8 pt-4 font-mono text-[9px] uppercase tracking-[0.22em] text-muted sm:mt-11">
@@ -351,8 +362,8 @@ export default function HomePage() {
                 Новое <span className="text-muted">и скорое</span>
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                Свежий релиз и следующая глава. Полная дискография и плеер —
-                на странице музыки.
+                Свежий релиз и следующая глава. Плеер и все площадки — на
+                странице музыки.
               </p>
             </Reveal>
 
@@ -404,8 +415,10 @@ export default function HomePage() {
               </Reveal>
 
               <Reveal delay={0.08} className="min-w-0 lg:col-span-5">
-                <Link
-                  href="/music#alchemy"
+                <a
+                  href={alchemyTelegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="glass-card group flex h-full flex-col overflow-hidden rounded-[2rem] transition-all hover:-translate-y-1 hover:border-halo/30"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -441,14 +454,14 @@ export default function HomePage() {
                       {upcomingRelease.description}
                     </p>
                     <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-halo sm:mt-auto sm:pt-5">
-                      Подробнее
+                      Следить за анонсом
                       <ArrowUpRight
                         className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         aria-hidden
                       />
                     </span>
                   </div>
-                </Link>
+                </a>
               </Reveal>
             </div>
           </div>
