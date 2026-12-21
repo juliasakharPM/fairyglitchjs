@@ -1,0 +1,57 @@
+# FAIRYGLITCH.JS — сайт-витрина
+
+Многостраничный сайт-витрина артиста: Next.js (App Router, TypeScript) + Tailwind CSS v4 + Framer Motion + Lucide React.
+
+## Запуск
+
+```bash
+npm install
+npm run dev
+```
+
+Проверка типов: `npm run typecheck`. Продакшен-сборка: `npm run build`, затем `npm start`.
+Переменные окружения — см. `.env.example` (`NEXT_PUBLIC_*` подставляются на этапе сборки, после правок нужен `npm run build`).
+
+## Страницы
+
+| Путь | Что там |
+| --- | --- |
+| `/` | Hero с портретом, манифест (текстовый разворот), блок «Сейчас» (свежий релиз и «Алхимия души»), соцсети |
+| `/music` | Релиз «Красный капюшон», плеер на 11 треков, треклист, «Паспорт плейлиста», предстоящий релиз «Алхимия души» |
+| `/clips` | Клипы (4 вертикальные заглушки) |
+| `/gallery` | Фотогалерея с лайтбоксом (пока заглушки) |
+| `/about` | «Обо мне»: портрет, манифест, блок «Поддержать» (QR-код и ссылки на чаевые) |
+
+Шапка (`components/SiteNav.tsx`) и футер (`components/SiteFooter.tsx`) общие для всех страниц и подключены в `app/layout.tsx`. В шапке — только разделы сайта; на мобильных — кнопка-бургер с теми же разделами. Выпадающее меню «Где слушать» (`components/PlatformsMenu.tsx`) со всеми площадками находится вверху страницы `/music`, в её шапке; в плеере переходов на площадки нет.
+
+## Где что менять
+
+- **Ссылки, соцсети, площадки, тексты** — `lib/site.ts` (`socials`, `musicPlatforms`, `release`, `upcomingRelease`, `manifestoParagraphs`, `supportLinks`, `clipSlots`, `gallerySlots`). Дефолты площадок можно переопределить через `.env.local` (см. `.env.example`).
+- **Обложка «Алхимии души»** — положите файл в `public/images/alchemy-cover.jpg` (путь задан в `siteConfig.images.upcoming`). Если файла нет, показывается fallback-градиент с названием релиза.
+- **QR-код для поддержки** — положите файл в `public/images/support-qr.png` (`siteConfig.images.supportQr`). Ссылки на чаевые добавьте объектами `{ id, label, kind, href }` в `supportLinks` в `lib/site.ts`.
+- **Галерея** — файлы `photo-01…04.(jpg|jpeg|png|webp|avif)` в `public/images/gallery/` (подробности — в `public/images/gallery/README.md`).
+- **Клипы** — пока заглушки из `clipSlots`; разметка карточек в `app/clips/page.tsx`.
+- **Обложка «Красного капюшона»** — `public/images/oblogakk.jpg` (`siteConfig.images.release`).
+- **SEO** — `app/layout.tsx`, `metadata` страниц, `lib/seo.ts` (`pageMetadata`), `app/sitemap.ts`, `app/robots.ts`, JSON-LD на главной в `app/page.tsx`.
+- **Метрика** — `NEXT_PUBLIC_YM_ID` (компонент `components/YandexMetrika.tsx`, скрипт грузится лениво).
+- После добавления новых файлов в `public/` пересоберите сайт (`npm run build`), чтобы статические страницы их увидели.
+
+## Структура
+
+- `app/layout.tsx` — общие `metadata`, шрифты, шапка, футер, прогресс скролла, курсор-гало, Метрика.
+- `app/page.tsx`, `app/music/page.tsx`, `app/clips/page.tsx`, `app/gallery/page.tsx`, `app/about/page.tsx` — страницы.
+- `app/globals.css` — дизайн-система: токены `@theme`, базовые стили, утилиты, анимации волн и глитча.
+- `components/` — `SiteNav`, `PlatformsMenu`, `SiteFooter`, `PageHeader`, `MusicSection` (плеер), `ArtImage` (картинка с fallback), `Gallery` (лайтбокс), `HeroBackdrop`, `PlayerWaves`, `Reveal`, `GlitchText`, `HaloCursor`, `ScrollProgress`, `RibbonsCanvas`, `YandexMetrika`.
+- `lib/site.ts` — контент и настройки, `lib/seo.ts` — SEO-хелперы, `lib/fonts.ts` — шрифты.
+
+## Токены
+
+| Токен | Значение | Примеры классов |
+| --- | --- | --- |
+| `bg` | `#050507` | `bg-bg` |
+| `surface` | `#0B0C10` | `bg-surface` |
+| `elevated` | `#12141A` | `bg-elevated` |
+| `text` | `#F4F6FA` | `text-text` |
+| `muted` | `#9BA3B4` | `text-muted` |
+| `halo` | `#C9D8FF` | `text-halo`, `border-halo/30`, `bg-halo/10` |
+| `accent` | `#E11D48` | `bg-accent`, `text-accent` |

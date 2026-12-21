@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#14161d"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+    <linearGradient id="halo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef3ff"/>
+      <stop offset="55%" stop-color="#c9d8ff"/>
+      <stop offset="100%" stop-color="#8ea4d8"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="20" fill="none" stroke="url(#halo)" stroke-width="2.4" opacity="0.9" filter="url(#glow)"/>
+  <path d="M22 40V24h11M22 32h8" fill="none" stroke="#f4f6fa" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 24v10.5c0 3.6 2.2 5.8 5.6 5.8 2.2 0 4-.8 5.4-2.3" fill="none" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="47" cy="19" r="2" fill="#e11d48"/>
+</svg>
