@@ -202,7 +202,7 @@ export default function HomePage() {
                 AI-ARTIST / WORLD WITHOUT A NAME
               </p>
 
-              <h1 className="mt-4 font-display text-[clamp(1.2rem,6vw,3.7rem)] font-extrabold uppercase leading-[0.98] text-text sm:mt-5">
+              <h1 className="mt-4 font-display text-[clamp(1.15rem,5.5vw,3.7rem)] font-extrabold uppercase leading-[0.98] text-text sm:mt-5">
                 <GlitchText
                   text="FAIRYGLITCH.JS"
                   className="-mr-[0.28em] tracking-[0.28em]"
