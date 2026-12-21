@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { fontDisplay, fontMono, fontSans } from "@/lib/fonts";
 import { getOgImage } from "@/lib/seo";
-import { siteConfig, siteUrl } from "@/lib/site";
+import { siteConfig, siteUrl, withBasePath } from "@/lib/site";
 import HaloCursor from "@/components/HaloCursor";
 import ScrollProgress from "@/components/ScrollProgress";
 import SiteFooter from "@/components/SiteFooter";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
-  authors: [{ name: siteConfig.artistName, url: "/" }],
+  authors: [{ name: siteConfig.artistName, url: siteUrl }],
   creator: siteConfig.artistName,
   publisher: siteConfig.artistName,
   category: "music",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  manifest: "/manifest.webmanifest",
+  manifest: withBasePath("/manifest.webmanifest"),
   applicationName: siteConfig.name,
   appleWebApp: {
     capable: true,

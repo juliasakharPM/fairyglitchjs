@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
+import { withBasePath } from "@/lib/site";
 
 type ArtImageMask = "none" | "radial" | "bottom" | "both";
 type ArtImageBlend = "normal" | "screen" | "lighten";
@@ -72,7 +73,10 @@ export default function ArtImage({
   unoptimized = false,
 }: ArtImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const imageSrc = src && failedSrc !== src ? src : null;
+  // У next/image в статическом экспорте (unoptimized) нет автоподстановки
+  // basePath, поэтому путь вида «/images/...» префиксуем вручную.
+  const imageSrc =
+    src && failedSrc !== src ? withBasePath(src) : null;
   const failed = imageSrc === null;
   const accent = accents[fallbackAccent];
   const isDecorative = alt.trim().length === 0;

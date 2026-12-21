@@ -6,6 +6,33 @@ export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://fairyglitch.example"
 ).replace(/\/+$/, "");
 
+/**
+ * Подпапка, в которой живёт сайт: например «/fairyglitchjs» для GitHub Pages.
+ * Пустая строка — сайт в корне домена (локальная разработка, будущий домен).
+ */
+export const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "")
+  .trim()
+  .replace(/\/+$/, "");
+
+/** Добавляет basePath к публичному пути вида «/images/...». */
+export function withBasePath(pathname: string): string {
+  if (!basePath || !pathname.startsWith("/")) return pathname;
+  return `${basePath}${pathname}`;
+}
+
+/**
+ * Приводит pathname из usePathname к виду «/music»: без basePath
+ * и без хвостового слэша (trailingSlash: true добавляет его в URL).
+ */
+export function normalizePathname(pathname: string): string {
+  let value = pathname || "/";
+  if (basePath && (value === basePath || value.startsWith(`${basePath}/`))) {
+    value = value.slice(basePath.length) || "/";
+  }
+  if (value.length > 1) value = value.replace(/\/+$/, "");
+  return value || "/";
+}
+
 export const siteConfig = {
   name: "FAIRYGLITCH.JS",
   artistName: "FAIRYGLITCH.JS",

@@ -5,7 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { sitePages } from "@/lib/site";
+import { normalizePathname, sitePages } from "@/lib/site";
 
 const MOBILE_PANEL_ID = "mobile-nav-panel";
 
@@ -14,7 +14,8 @@ const logoClassName =
 
 export default function SiteNav() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const currentPath = normalizePathname(pathname);
+  const isHome = currentPath === "/";
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -83,7 +84,7 @@ export default function SiteNav() {
           className="hidden items-center gap-6 font-mono text-[11px] uppercase tracking-[0.2em] text-muted lg:flex"
         >
           {sitePages.map((page) => {
-            const active = pathname === page.href;
+            const active = currentPath === page.href;
             return (
               <Link
                 key={page.href}
@@ -137,7 +138,7 @@ export default function SiteNav() {
               </p>
               <ul className="grid gap-0.5">
                 {sitePages.map((page) => {
-                  const active = pathname === page.href;
+                  const active = currentPath === page.href;
                   return (
                     <li key={page.href}>
                       <Link

@@ -9,8 +9,19 @@ npm install
 npm run dev
 ```
 
-Проверка типов: `npm run typecheck`. Продакшен-сборка: `npm run build`, затем `npm start`.
+Проверка типов: `npm run typecheck`. Продакшен-сборка — статический экспорт в `out/`: `npm run build`, локальный просмотр — `npm run preview` (открывает `http://localhost:3123/fairyglitchjs/`, как на GitHub Pages).
 Переменные окружения — см. `.env.example` (`NEXT_PUBLIC_*` подставляются на этапе сборки, после правок нужен `npm run build`).
+
+## Деплой (GitHub Pages, временно)
+
+Сайт автоматически собирается и публикуется на GitHub Pages workflow `.github/workflows/deploy-pages.yml` при каждом пуше в `main`:
+
+**https://juliasakharPM.github.io/fairyglitchjs/**
+
+- `next.config.ts` переведён на `output: "export"` + `trailingSlash: true`, изображения — `unoptimized`; `public/.nojekyll` сохраняет папку `_next`.
+- В CI задаются `NEXT_PUBLIC_BASE_PATH=/fairyglitchjs` (подпапка проекта) и `NEXT_PUBLIC_SITE_URL=https://juliasakharPM.github.io/fairyglitchjs`. `ArtImage` и `manifest.ts` сами добавляют `basePath` к путям в `public/`, `SiteNav` нормализует `usePathname`.
+- Необязательные переменные (`NEXT_PUBLIC_YM_ID`, ссылки на площадки и т. д.) можно задать в GitHub: Settings → Secrets and variables → Actions → Variables.
+- **Переезд на свой домен:** в `next.config.ts`/workflow убрать `NEXT_PUBLIC_BASE_PATH`, в workflow поменять `NEXT_PUBLIC_SITE_URL` на домен (или задать в `.env.local` перед сборкой) и при необходимости прописать `CNAME` в `public/`. После этого canonical, sitemap, robots и JSON-LD автоматически будут указывать на новый домен.
 
 ## Страницы
 
