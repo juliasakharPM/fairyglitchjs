@@ -169,30 +169,41 @@ export default function HomePage() {
         {/* HERO */}
         <section id="top" className="relative isolate overflow-hidden">
           {/*
-            Двухчастная сцена: сверху — портрет в кольце гало, снизу —
-            текстовый блок на тёмном фоне. Они не накладываются друг на друга,
-            поэтому название и кнопки никогда не перекрывают лицо.
+            Двухчастная сцена: сверху — портрет в кольце гало целиком
+            (пропорции сцены совпадают с пропорциями картинки, поэтому она
+            не обрезается), ниже — текстовый блок на тёмном фоне. Они не
+            накладываются друг на друга: название и кнопки никогда не
+            перекрывают лицо.
           */}
-          <div className="relative h-[50svh] min-h-[360px] overflow-hidden sm:h-[54svh] sm:min-h-[440px] lg:h-[56svh]">
+          <div className="relative mx-auto aspect-[1500/1120] max-h-[56svh] w-full max-w-[1500px] overflow-hidden">
             <HeroBackdrop />
             <div
               aria-hidden
               className="absolute inset-0 -z-[5] bg-[radial-gradient(70%_55%_at_50%_0%,rgb(201_216_255/0.10),transparent_65%)]"
             />
+            {/* Боковые вуали: на широких экранах растворяют края портрета в фон */}
+            <div
+              aria-hidden
+              className="absolute inset-y-0 left-0 z-[1] hidden w-1/4 bg-gradient-to-r from-bg via-bg/70 to-transparent sm:block"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-y-0 right-0 z-[1] hidden w-1/4 bg-gradient-to-l from-bg via-bg/70 to-transparent sm:block"
+            />
             {/* Верхняя вуаль — чтобы шапка читалась поверх кольца гало */}
             <div
               aria-hidden
-              className="absolute inset-x-0 top-0 z-[1] h-24 bg-gradient-to-b from-bg/85 to-transparent sm:h-28"
+              className="absolute inset-x-0 top-0 z-[1] h-20 bg-gradient-to-b from-bg/85 to-transparent sm:h-24"
             />
             {/* Нижняя вуаль — мягко растворяет сцену в фон страницы */}
             <div
               aria-hidden
-              className="absolute inset-x-0 bottom-0 z-[1] h-36 bg-gradient-to-t from-bg via-bg/70 to-transparent sm:h-48"
+              className="absolute inset-x-0 bottom-0 z-[1] h-24 bg-gradient-to-t from-bg via-bg/60 to-transparent sm:h-32"
             />
-            <RibbonsCanvas className="pointer-events-none absolute inset-0 z-[2] size-full opacity-50" />
+            <RibbonsCanvas className="pointer-events-none absolute inset-0 z-[2] size-full opacity-40" />
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-8 sm:px-8 sm:pb-12 sm:pt-10 lg:pt-12">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pb-12 sm:pt-12 lg:pt-14">
             <div className="max-w-3xl">
               <p className="flex items-center gap-2.5 font-mono text-[9px] uppercase tracking-[0.28em] text-halo/90 sm:text-[10px]">
                 <span

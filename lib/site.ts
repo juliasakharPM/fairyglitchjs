@@ -1,9 +1,20 @@
 const embedHeightValue = Number(
-  process.env.NEXT_PUBLIC_YANDEX_MUSIC_EMBED_HEIGHT ?? 560,
+  process.env.NEXT_PUBLIC_YANDEX_MUSIC_EMBED_HEIGHT || 560,
 );
 
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://fairyglitch.example"
+/**
+ * Значение из env или запасной вариант. Важно: GitHub Actions подставляет
+ * незаданные Variables как пустую строку, поэтому пустое значение
+ * приравниваем к «не задано» (иначе ссылки превращались бы в href="").
+ */
+function envValue(value: string | undefined, fallback: string): string {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : fallback;
+}
+
+export const siteUrl = envValue(
+  process.env.NEXT_PUBLIC_SITE_URL,
+  "https://fairyglitch.example",
 ).replace(/\/+$/, "");
 
 /**
@@ -79,9 +90,10 @@ export const siteConfig = {
   stats: {
     vkFollowers: 78,
   },
-  embedUrl:
-    process.env.NEXT_PUBLIC_YANDEX_MUSIC_EMBED_URL ||
+  embedUrl: envValue(
+    process.env.NEXT_PUBLIC_YANDEX_MUSIC_EMBED_URL,
     "https://music.yandex.ru/iframe/playlist/julsaharova2019/1000?theme=rzt",
+  ),
   embedHeight:
     Number.isFinite(embedHeightValue) && embedHeightValue >= 120
       ? Math.min(Math.round(embedHeightValue), 900)
@@ -93,29 +105,34 @@ export const socials = {
     key: "yandex-music",
     label: "Яндекс Музыка",
     handle: "FAIRYGLITCH.JS",
-    href:
-      process.env.NEXT_PUBLIC_YANDEX_MUSIC_URL ??
+    href: envValue(
+      process.env.NEXT_PUBLIC_YANDEX_MUSIC_URL,
       "https://music.yandex.ru/artist/25409560",
+    ),
   },
   vk: {
     key: "vk",
     label: "VK",
     handle: "fairyglitchjs",
-    href: process.env.NEXT_PUBLIC_VK_URL ?? "https://vk.ru/fairyglitchjs",
+    href: envValue(process.env.NEXT_PUBLIC_VK_URL, "https://vk.ru/fairyglitchjs"),
   },
   telegram: {
     key: "telegram",
     label: "Telegram",
     handle: "@fairyglitchJS",
-    href: process.env.NEXT_PUBLIC_TELEGRAM_URL ?? "https://t.me/fairyglitchJS",
+    href: envValue(
+      process.env.NEXT_PUBLIC_TELEGRAM_URL,
+      "https://t.me/fairyglitchJS",
+    ),
   },
   instagram: {
     key: "instagram",
     label: "Instagram",
     handle: "@fairyglitch.js",
-    href:
-      process.env.NEXT_PUBLIC_INSTAGRAM_URL ??
+    href: envValue(
+      process.env.NEXT_PUBLIC_INSTAGRAM_URL,
       "https://www.instagram.com/fairyglitch.js?knvt=MThjdzJmYnZlem40cg==",
+    ),
   },
 } as const;
 
@@ -157,49 +174,55 @@ export const musicPlatforms: MusicPlatform[] = [
     id: "vk-music",
     label: "VK Музыка",
     kind: "Стриминг · Россия",
-    href:
-      process.env.NEXT_PUBLIC_VK_MUSIC_URL ??
+    href: envValue(
+      process.env.NEXT_PUBLIC_VK_MUSIC_URL,
       "https://vk.ru/artist/3085356809843709861",
+    ),
   },
   {
     id: "zvuk",
     label: "Звук",
     kind: "Стриминг · Россия",
-    href:
-      process.env.NEXT_PUBLIC_ZVUK_URL ??
+    href: envValue(
+      process.env.NEXT_PUBLIC_ZVUK_URL,
       "https://zvuk.com/artist/214093493",
+    ),
   },
   {
     id: "kion-music",
     label: "КИОН Музыка",
     kind: "Стриминг · Россия",
-    href:
-      process.env.NEXT_PUBLIC_KION_URL ??
+    href: envValue(
+      process.env.NEXT_PUBLIC_KION_URL,
       "https://music.mts.ru/artist/25409560",
+    ),
   },
   {
     id: "apple-music",
     label: "Apple Music",
     kind: "Стриминг · мир",
-    href:
-      process.env.NEXT_PUBLIC_APPLE_MUSIC_URL ??
+    href: envValue(
+      process.env.NEXT_PUBLIC_APPLE_MUSIC_URL,
       "https://music.apple.com/ru/artist/fairyglitch-js/1878505382",
+    ),
   },
   {
     id: "spotify",
     label: "Spotify",
     kind: "Стриминг · мир",
-    href:
-      process.env.NEXT_PUBLIC_SPOTIFY_URL ??
+    href: envValue(
+      process.env.NEXT_PUBLIC_SPOTIFY_URL,
       "https://open.spotify.com/search/FAIRYGLITCH.JS",
+    ),
   },
   {
     id: "youtube-music",
     label: "YouTube Music",
     kind: "Стриминг · мир",
-    href:
-      process.env.NEXT_PUBLIC_YOUTUBE_MUSIC_URL ??
+    href: envValue(
+      process.env.NEXT_PUBLIC_YOUTUBE_MUSIC_URL,
       "https://music.youtube.com/search?q=FAIRYGLITCH.JS",
+    ),
   },
   {
     id: "yandex-playlist",

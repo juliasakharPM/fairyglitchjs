@@ -13,7 +13,7 @@ export default function PlatformLinks() {
     <section
       id="platforms"
       aria-labelledby="platforms-title"
-      className="relative isolate pb-24 pt-6 sm:pb-32 sm:pt-10"
+      className="relative isolate pb-16 pt-6 sm:pb-20 sm:pt-10"
     >
       <div
         aria-hidden

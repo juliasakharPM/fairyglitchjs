@@ -147,6 +147,40 @@
   }
 }
 
+@keyframes water-wave-a {
+  0%,
+  100% {
+    transform: translate3d(-1.6%, 0.25%, 0) scale(1.06, 1.02) skewX(-1.1deg);
+  }
+  50% {
+    transform: translate3d(1.5%, -0.2%, 0) scale(1.04, 1.045) skewX(0.9deg);
+  }
+}
+
+@keyframes water-wave-b {
+  0%,
+  100% {
+    transform: translate3d(1.8%, 0.3%, 0) scale(1.08, 1.03) skewX(1.2deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(-1.6%, -0.25%, 0) scale(1.05, 1.05) skewX(-0.9deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes water-glint {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.12);
+  }
+}
+
 @keyframes glitch-hover-a {
   0%,
   100% {
@@ -503,6 +537,50 @@
     will-change: transform, opacity;
   }
 
+  /* Живая вода (bg-eclipse-water.jpg): нижняя часть картинки анимируется
+     двумя встречными слоями бликов, а свет отражения мягко пульсирует. */
+  .water-layer {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 48%,
+      rgb(0 0 0 / 0.4) 57%,
+      #000 67%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 48%,
+      rgb(0 0 0 / 0.4) 57%,
+      #000 67%,
+      #000 100%
+    );
+    transform-origin: 50% 100%;
+    will-change: transform;
+  }
+
+  .water-layer-a {
+    animation: water-wave-a 9s ease-in-out infinite;
+  }
+
+  .water-layer-b {
+    animation: water-wave-b 12s ease-in-out -4s infinite;
+    will-change: transform, opacity;
+  }
+
+  .water-glint {
+    background: radial-gradient(
+      30% 22% at 50% 64%,
+      rgb(201 216 255 / 0.55) 0%,
+      rgb(201 216 255 / 0.16) 40%,
+      transparent 74%
+    );
+    mix-blend-mode: screen;
+    animation: water-glint 6s ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+
   /* На паузе анимация растворяется и перестаёт тратить ресурсы. */
   [data-playing="false"] .music-aura,
   [data-playing="false"] .music-sheen,
@@ -546,8 +624,14 @@
   .music-sheen,
   .music-particle,
   .wave-sway,
-  .wave-filament-glow {
+  .wave-filament-glow,
+  .water-layer,
+  .water-glint {
     animation: none !important;
+  }
+
+  .water-glint {
+    opacity: 0.45;
   }
 
   .music-aura {

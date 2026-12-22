@@ -20,7 +20,7 @@ npm run dev
 
 - `next.config.ts` переведён на `output: "export"` + `trailingSlash: true`, изображения — `unoptimized`; `public/.nojekyll` сохраняет папку `_next`.
 - В CI задаются `NEXT_PUBLIC_BASE_PATH=/fairyglitchjs` (подпапка проекта) и `NEXT_PUBLIC_SITE_URL=https://juliasakharPM.github.io/fairyglitchjs`. `ArtImage` и `manifest.ts` сами добавляют `basePath` к путям в `public/`, `SiteNav` нормализует `usePathname`.
-- Необязательные переменные (`NEXT_PUBLIC_YM_ID`, ссылки на площадки и т. д.) можно задать в GitHub: Settings → Secrets and variables → Actions → Variables.
+- Необязательные переменные (`NEXT_PUBLIC_YM_ID`, ссылки на площадки и т. д.) можно задать в GitHub: Settings → Secrets and variables → Actions → Variables. Незаданные переменные GitHub Actions подставляет как пустую строку, поэтому `lib/site.ts` (`envValue`) трактует пустое значение как «не задано» и берёт дефолт — иначе ссылки соцсетей и площадок превращались бы в `href=""`.
 - **Переезд на свой домен:** в `next.config.ts`/workflow убрать `NEXT_PUBLIC_BASE_PATH`, в workflow поменять `NEXT_PUBLIC_SITE_URL` на домен (или задать в `.env.local` перед сборкой) и при необходимости прописать `CNAME` в `public/`. После этого canonical, sitemap, robots и JSON-LD автоматически будут указывать на новый домен.
 
 ## Страницы
@@ -28,12 +28,12 @@ npm run dev
 | Путь | Что там |
 | --- | --- |
 | `/` | Hero (портрет в кольце гало + текст под ним, без наложений; внизу — кнопка «Слушать музыку» → `/music`), манифест (текстовый разворот), блок «Сейчас» (свежий релиз «Красный капюшон» и предстоящий «Алхимия души»), соцсети |
-| `/music` | Полноширинный плеер на 11 треков (обложка `og-cover.jpg`, play/пауза, переключение, раскрывающийся список треков) и блок «Где слушать» — кнопки площадок с логотипами и названиями (UTM-метки) |
+| `/music` | Полноширинный плеер на 11 треков (обложка `og-cover.jpg`, play/пауза, переключение, раскрывающийся список треков), блок «Где слушать» — кнопки площадок с логотипами и названиями (UTM-метки), ниже — «История выпусков» (таймлайн «Красного капюшона» и «Алхимии души») и «Трек-лист» на фоне анимированной воды `bg-eclipse-water.jpg` |
 | `/clips` | Клипы (4 вертикальные заглушки) |
 | `/gallery` | Фотогалерея с лайтбоксом (пока заглушки) |
 | `/about` | «Обо мне»: портрет, манифест, блок «Поддержать» (QR-код и ссылки на чаевые) |
 
-Шапка (`components/SiteNav.tsx`) и футер (`components/SiteFooter.tsx`) общие для всех страниц и подключены в `app/layout.tsx`. В шапке — только разделы сайта; на мобильных — кнопка-бургер с теми же разделами. Релизы («Красный капюшон» и «Алхимия души») показываются только на главной в блоке «Сейчас», на `/music` дублей нет. Блок «Где слушать» (`components/PlatformLinks.tsx`, логотипы — `components/PlatformIcon.tsx`) находится на `/music` сразу под плеером; в плеере переходов на площадки нет.
+Шапка (`components/SiteNav.tsx`) и футер (`components/SiteFooter.tsx`) общие для всех страниц и подключены в `app/layout.tsx`. В шапке — только разделы сайта; на мобильных — кнопка-бургер с теми же разделами. На главной релизы («Красный капюшон» и «Алхимия души») показаны в блоке «Сейчас», а на `/music` — в «Истории выпусков» (хронологический таймлайн, а не карточки-дубли). Блок «Где слушать» (`components/PlatformLinks.tsx`, логотипы — `components/PlatformIcon.tsx`) находится на `/music` сразу под плеером; в плеере переходов на площадки нет.
 
 ## Где что менять
 
@@ -52,7 +52,7 @@ npm run dev
 - `app/layout.tsx` — общие `metadata`, шрифты, шапка, футер, прогресс скролла, курсор-гало, Метрика.
 - `app/page.tsx`, `app/music/page.tsx`, `app/clips/page.tsx`, `app/gallery/page.tsx`, `app/about/page.tsx` — страницы.
 - `app/globals.css` — дизайн-система: токены `@theme`, базовые стили, утилиты, анимации волн и глитча.
-- `components/` — `SiteNav`, `PlatformLinks` + `PlatformIcon` (кнопки «Где слушать» с логотипами), `SiteFooter`, `PageHeader`, `MusicSection` (плеер), `ArtImage` (картинка с fallback), `Gallery` (лайтбокс), `HeroBackdrop`, `PlayerWaves`, `Reveal`, `GlitchText`, `HaloCursor`, `ScrollProgress`, `RibbonsCanvas`, `YandexMetrika`.
+- `components/` — `SiteNav`, `PlatformLinks` + `PlatformIcon` (кнопки «Где слушать» с логотипами), `SiteFooter`, `PageHeader`, `MusicSection` (плеер), `ReleaseHistory` (таймлайн выпусков), `TrackList` (трек-лист), `WaterBackdrop` (анимированная вода на `bg-eclipse-water.jpg`), `ArtImage` (картинка с fallback), `Gallery` (лайтбокс), `HeroBackdrop`, `PlayerWaves`, `Reveal`, `GlitchText`, `HaloCursor`, `ScrollProgress`, `RibbonsCanvas`, `YandexMetrika`.
 - `lib/site.ts` — контент и настройки, `lib/seo.ts` — SEO-хелперы, `lib/fonts.ts` — шрифты.
 
 ## Токены
