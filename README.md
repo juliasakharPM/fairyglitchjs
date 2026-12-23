@@ -29,6 +29,7 @@ npm run dev
 | --- | --- |
 | `/` | Hero (портрет в кольце гало + текст под ним, без наложений; внизу — кнопка «Слушать музыку» → `/music`), манифест (текстовый разворот), блок «Сейчас» (свежий релиз «Красный капюшон» и предстоящий «Алхимия души»), соцсети |
 | `/music` | Полноширинный плеер на 11 треков (обложка `og-cover.jpg`, play/пауза, переключение, раскрывающийся список треков), блок «Где слушать» — кнопки площадок с логотипами и названиями (UTM-метки), ниже — «История выпусков» (таймлайн «Красного капюшона» и «Алхимии души») и «Трек-лист» на фоне анимированной воды `bg-eclipse-water.jpg` |
+| `/music/red-hood` | Страница релиза «Красный капюшон: Приглашение в сказку в алом свете»: обложка, история создания (`releaseStory` в `lib/site.ts`), трек-лист из пяти треков с описаниями, послесловие и кнопки «Слушать в плеере» (→ `/music#player`) и «Где слушать» (→ `/music#platforms`) |
 | `/clips` | Клипы (4 вертикальные заглушки) |
 | `/gallery` | Фотогалерея с лайтбоксом (пока заглушки) |
 | `/about` | «Обо мне»: портрет, манифест, блок «Поддержать» (QR-код и ссылки на чаевые) |
@@ -37,7 +38,8 @@ npm run dev
 
 ## Где что менять
 
-- **Ссылки, соцсети, площадки, тексты** — `lib/site.ts` (`socials`, `musicPlatforms`, `release`, `upcomingRelease`, `manifestoParagraphs`, `supportLinks`, `clipSlots`, `gallerySlots`). Дефолты площадок можно переопределить через `.env.local` (см. `.env.example`).
+- **Ссылки, соцсети, площадки, тексты** — `lib/site.ts` (`socials`, `musicPlatforms`, `release`, `releaseStory`, `upcomingRelease`, `manifestoParagraphs`, `supportLinks`, `clipSlots`, `gallerySlots`). Дефолты площадок можно переопределить через `.env.local` (см. `.env.example`).
+- **Страница релиза «Красный капюшон»** — `app/music/red-hood/page.tsx`; история создания, подписи к трекам и послесловие — в `releaseStory` (`lib/site.ts`). На неё ведут карточка релиза на главной и карточка «Красного капюшона» в «Истории выпусков» на `/music`.
 - **Обложка «Алхимии души»** — положите файл в `public/images/alchemy-cover.jpg` (путь задан в `siteConfig.images.upcoming`). Если файла нет, показывается fallback-градиент с названием релиза.
 - **QR-код для поддержки** — положите файл в `public/images/support-qr.png` (`siteConfig.images.supportQr`). Ссылки на чаевые добавьте объектами `{ id, label, kind, href }` в `supportLinks` в `lib/site.ts`.
 - **Галерея** — файлы `photo-01…04.(jpg|jpeg|png|webp|avif)` в `public/images/gallery/` (подробности — в `public/images/gallery/README.md`).

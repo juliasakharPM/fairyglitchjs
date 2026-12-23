@@ -102,7 +102,7 @@ const jsonLd = {
       datePublished: release.year,
       numTracks: release.tracks.length,
       description: release.description,
-      url: `${siteUrl}/music`,
+      url: `${siteUrl}/music/red-hood/`,
       image: absoluteUrl(siteConfig.images.release),
       byArtist: {
         "@id": `${siteUrl}/#artist`,
@@ -373,15 +373,16 @@ export default function HomePage() {
                 Новое <span className="text-muted">и скорое</span>
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                Свежий релиз и следующая глава. Плеер и все площадки — на
-                странице музыки.
+                Свежий релиз и следующая глава. Нажмите на «Красный капюшон»,
+                чтобы прочитать историю релиза и трек-лист. Плеер и все
+                площадки — на странице музыки.
               </p>
             </Reveal>
 
             <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:gap-5">
               <Reveal className="min-w-0 lg:col-span-7">
                 <Link
-                  href="/music"
+                  href="/music/red-hood"
                   className="glass-card group flex h-full flex-col gap-5 rounded-[2rem] p-5 transition-all hover:-translate-y-1 hover:border-halo/30 sm:flex-row sm:p-6"
                 >
                   <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-[1.4rem] border border-white/10 sm:w-[42%]">
@@ -410,12 +411,12 @@ export default function HomePage() {
                       {release.description}
                     </p>
                     <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                      <span>{release.tracks.length} трека</span>
+                      <span>{release.tracks.length} треков</span>
                       <span className="text-white/20">/</span>
                       <span>{release.totalDuration}</span>
                     </div>
                     <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-halo sm:mt-auto sm:pt-6">
-                      Слушать на сайте
+                      История релиза и трек-лист
                       <ArrowUpRight
                         className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         aria-hidden
