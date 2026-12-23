@@ -102,7 +102,7 @@ const jsonLd = {
       datePublished: release.year,
       numTracks: release.tracks.length,
       description: release.description,
-      url: `${siteUrl}/music/red-hood/`,
+      url: `${siteUrl}/music`,
       image: absoluteUrl(siteConfig.images.release),
       byArtist: {
         "@id": `${siteUrl}/#artist`,

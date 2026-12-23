@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Disc3, ListMusic, Play } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Disc3,
+  ListMusic,
+  Play,
+  Quote,
+} from "lucide-react";
 import ArtImage from "@/components/ArtImage";
 import Reveal from "@/components/Reveal";
 import WaterBackdrop from "@/components/WaterBackdrop";
@@ -19,12 +27,24 @@ const releaseCoverSrc = publicFileExists(release.cover)
 
 const pageTitle = `${release.title}: ${releaseStory.subtitle}`;
 
-export const metadata: Metadata = pageMetadata({
-  title: pageTitle,
-  description:
-    "История создания EP «Красный капюшон»: фольклор, братья Гримм, Перро, сериалы и психология сказок — и пять треков с описанием каждого.",
-  path: "/music/red-hood",
-});
+/**
+ * Страница релиза «Красный капюшон». Служебная: не индексируется
+ * (noindex + robots.txt) и не входит в sitemap — открывается только
+ * кликом по релизу на главной или на странице музыки.
+ */
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: pageTitle,
+    description:
+      "История создания EP «Красный капюшон»: фольклор, братья Гримм, Перро, сериалы и психология сказок — и пять треков с описанием каждого.",
+    path: "/music/red-hood",
+  }),
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
+  },
+};
 
 function toIsoDuration(duration: string): string {
   const [minutes, seconds] = duration.split(":").map(Number);
@@ -57,11 +77,50 @@ const jsonLd = {
   })),
 };
 
+/** Единый заголовок секции: метка, номер раздела, название и подпись. */
+function SectionIntro({
+  id,
+  eyebrow,
+  title,
+  children,
+  meta,
+}: {
+  id: string;
+  eyebrow: string;
+  title: ReactNode;
+  children?: ReactNode;
+  meta?: ReactNode;
+}) {
+  return (
+    <div className="min-w-0">
+      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-halo">
+        {eyebrow}
+      </p>
+      <h2
+        id={id}
+        className="mt-4 text-balance font-display text-3xl font-semibold leading-[1.08] sm:text-4xl"
+      >
+        {title}
+      </h2>
+      {children ? (
+        <div className="mt-5 max-w-sm text-pretty text-sm leading-relaxed text-muted">
+          {children}
+        </div>
+      ) : null}
+      {meta ? (
+        <div className="mt-5 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-muted/80">
+          {meta}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export default function RedHoodReleasePage() {
   return (
     <>
       <main id="main" className="relative overflow-x-clip">
-        {/* HERO РЕЛИЗА: обложка, название, подзаголовок и кнопки */}
+        {/* HERO РЕЛИЗА: текст слева (7 колонок), обложка справа (5 колонок) */}
         <section
           id="release-top"
           className="relative isolate overflow-hidden border-b border-white/8 py-12 sm:py-16 lg:py-20"
@@ -99,7 +158,7 @@ export default function RedHoodReleasePage() {
               <span className="text-halo">Релиз</span>
             </nav>
 
-            <div className="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-14">
+            <div className="mt-8 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:items-center lg:gap-x-8">
               <Reveal className="min-w-0 lg:col-span-7">
                 <p className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
                   <span
@@ -109,13 +168,13 @@ export default function RedHoodReleasePage() {
                   {release.type} · {release.year}
                 </p>
 
-                <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.02] sm:text-5xl lg:text-[3.6rem]">
+                <h1 className="mt-4 text-balance font-display text-[clamp(2.25rem,8.5vw,4rem)] font-semibold leading-[1.02]">
                   {release.title}
                 </h1>
-                <p className="mt-4 font-display text-lg font-medium leading-snug text-halo sm:text-2xl">
+                <p className="mt-4 text-balance font-display text-lg font-medium leading-snug text-halo sm:text-xl lg:text-2xl">
                   {releaseStory.subtitle}
                 </p>
-                <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+                <p className="mt-5 max-w-xl text-pretty text-sm leading-relaxed text-muted sm:text-base">
                   {release.description}
                 </p>
 
@@ -170,7 +229,7 @@ export default function RedHoodReleasePage() {
               </Reveal>
 
               <Reveal delay={0.1} className="min-w-0 lg:col-span-5">
-                <div className="relative mx-auto w-full max-w-md">
+                <div className="relative mx-auto w-full max-w-[420px] lg:ml-auto lg:mr-0">
                   <div
                     aria-hidden
                     className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(60%_60%_at_50%_40%,rgb(225_29_72/0.28),transparent_70%)] blur-2xl"
@@ -202,45 +261,43 @@ export default function RedHoodReleasePage() {
           </div>
         </section>
 
-        {/* ИСТОРИЯ РЕЛИЗА */}
+        {/* ИСТОРИЯ / 01 — левая колонка с заголовком (4), правая с текстом (7) */}
         <section
           id="story"
           aria-labelledby="story-title"
           className="relative py-20 sm:py-28"
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+            <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-8">
               <Reveal className="min-w-0 lg:col-span-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-halo">
-                  История / 01
-                </p>
-                <h2
+                <SectionIntro
                   id="story-title"
-                  className="mt-4 font-display text-3xl font-semibold leading-[1.05] sm:text-4xl lg:text-[2.75rem]"
+                  eyebrow="История / 01"
+                  title="Как рождался релиз"
+                  meta={
+                    <>
+                      <Disc3 className="size-3.5 text-accent" aria-hidden />
+                      {release.type} · {release.year} ·{" "}
+                      {release.tracks.length} треков
+                    </>
+                  }
                 >
-                  Как рождался
-                  <br />
-                  <span className="text-accent">«Красный капюшон»</span>
-                </h2>
-                <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">
-                  От народных версий сказки и братьев Гримм до сериалов и
-                  психологии — путь, который превратился в пять треков.
-                </p>
-                <div className="mt-6 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-muted/80">
-                  <Disc3 className="size-3.5 text-accent" aria-hidden />
-                  {release.type} · {release.year} · {release.tracks.length} треков
-                </div>
+                  <p>
+                    От народных версий сказки и братьев Гримм до сериалов и
+                    психологии — путь, который превратился в пять треков.
+                  </p>
+                </SectionIntro>
               </Reveal>
 
               <div className="min-w-0 lg:col-span-7 lg:col-start-6">
                 <Reveal>
-                  <p className="border-l-2 border-accent/70 pl-5 font-display text-base leading-relaxed text-text/95 sm:text-xl sm:leading-relaxed">
+                  <p className="border-l-2 border-accent/70 pl-5 text-pretty font-display text-base leading-relaxed text-text/95 sm:text-xl sm:leading-relaxed">
                     {releaseStory.paragraphs[0]}
                   </p>
                 </Reveal>
 
                 <Reveal delay={0.06}>
-                  <div className="mt-7 space-y-5 text-base leading-relaxed text-muted sm:text-[17px] sm:leading-[1.8]">
+                  <div className="mt-7 space-y-5 text-pretty text-base leading-relaxed text-muted sm:text-[17px] sm:leading-[1.8]">
                     {releaseStory.paragraphs.slice(1).map((paragraph) => (
                       <p key={paragraph.slice(0, 24)}>{paragraph}</p>
                     ))}
@@ -251,7 +308,7 @@ export default function RedHoodReleasePage() {
           </div>
         </section>
 
-        {/* ТРЕК-ЛИСТ: пять треков с описаниями */}
+        {/* ТРЕК-ЛИСТ / 02 — тот же ритм сетки, фон «живая вода» */}
         <section
           id="tracklist"
           aria-labelledby="release-tracklist-title"
@@ -260,60 +317,65 @@ export default function RedHoodReleasePage() {
           <WaterBackdrop className="-z-10" />
 
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <Reveal className="max-w-2xl">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-halo">
-                Трек-лист / 02
-              </p>
-              <h2
-                id="release-tracklist-title"
-                className="mt-4 font-display text-3xl font-semibold sm:text-4xl lg:text-5xl"
-              >
-                Пять <span className="text-muted">треков</span>
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                Каждый трек — свой голос из одной сказки: от Волка до девочки,
-                которая сама выбирает, кем быть.
-              </p>
-            </Reveal>
+            <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-8">
+              <Reveal className="min-w-0 lg:col-span-4">
+                <SectionIntro
+                  id="release-tracklist-title"
+                  eyebrow="Трек-лист / 02"
+                  title="Пять треков"
+                >
+                  <p>
+                    Каждый трек — свой голос из одной сказки: от Волка до
+                    девочки, которая сама выбирает, кем быть.
+                  </p>
+                  <Link
+                    href="/music#player"
+                    className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-halo transition-colors hover:text-text"
+                  >
+                    Открыть плеер
+                    <ArrowUpRight className="size-3.5" aria-hidden />
+                  </Link>
+                </SectionIntro>
+              </Reveal>
 
-            <ol className="mt-10 grid gap-4">
-              {release.tracks.map((track: ReleaseTrack, index: number) => {
-                const note = releaseStory.trackNotes[track.number];
-                return (
-                  <li key={track.number}>
-                    <Reveal delay={index * 0.05}>
-                      <article className="glass-card group grid gap-4 rounded-[1.75rem] p-5 transition-colors hover:border-accent/35 sm:grid-cols-[auto_1fr_auto] sm:items-start sm:gap-6 sm:p-6">
-                        <span
-                          aria-hidden
-                          className="font-display text-2xl font-semibold leading-none tabular-nums text-accent/80 transition-colors group-hover:text-accent sm:w-12 sm:pt-0.5 sm:text-3xl"
-                        >
-                          {String(track.number).padStart(2, "0")}
-                        </span>
-
-                        <div className="min-w-0">
-                          <h3 className="font-display text-xl font-semibold leading-tight sm:text-2xl">
-                            «{track.title}»
-                          </h3>
+              <div className="min-w-0 lg:col-span-7 lg:col-start-6">
+              <ol className="grid gap-4">
+                {release.tracks.map((track: ReleaseTrack, index: number) => {
+                  const note = releaseStory.trackNotes[track.number];
+                  return (
+                    <li key={track.number}>
+                      <Reveal delay={index * 0.05}>
+                        <article className="glass-card group rounded-[1.75rem] p-5 transition-colors hover:border-accent/35 sm:p-6">
+                          <div className="flex items-baseline justify-between gap-4">
+                            <div className="flex min-w-0 items-baseline gap-3.5 sm:gap-4">
+                              <span
+                                aria-hidden
+                                className="shrink-0 font-display text-lg font-semibold leading-none tabular-nums text-accent/80 transition-colors group-hover:text-accent sm:text-xl"
+                              >
+                                {String(track.number).padStart(2, "0")}
+                              </span>
+                              <h3 className="min-w-0 text-balance font-display text-lg font-semibold leading-tight sm:text-2xl">
+                                «{track.title}»
+                              </h3>
+                            </div>
+                            <span className="shrink-0 font-mono text-[10px] tabular-nums tracking-[0.14em] text-muted">
+                              {track.duration}
+                            </span>
+                          </div>
                           {note ? (
-                            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted sm:text-[15px]">
+                            <p className="mt-3 text-pretty pl-[2.1rem] text-sm leading-relaxed text-muted sm:pl-[3.1rem] sm:text-[15px]">
                               {note}
                             </p>
                           ) : null}
-                        </div>
+                        </article>
+                      </Reveal>
+                    </li>
+                  );
+                })}
+              </ol>
 
-                        <span className="justify-self-start rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[10px] tabular-nums tracking-[0.14em] text-muted sm:justify-self-end">
-                          {track.duration}
-                        </span>
-                      </article>
-                    </Reveal>
-                  </li>
-                );
-              })}
-            </ol>
-
-            <Reveal>
-              <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="flex items-start gap-2 text-xs leading-relaxed text-muted sm:text-[13px]">
+              <Reveal>
+                <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-muted sm:text-[13px]">
                   <ListMusic
                     className="mt-0.5 size-3.5 shrink-0 text-halo"
                     aria-hidden
@@ -321,86 +383,89 @@ export default function RedHoodReleasePage() {
                   Все пять треков уже есть в плеере и в общем плейлисте
                   FAIRYGLITCH.JS.
                 </p>
-                <Link
-                  href="/music#player"
-                  className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-halo transition-colors hover:text-text"
-                >
-                  Открыть плеер
-                  <ArrowUpRight className="size-3.5" aria-hidden />
-                </Link>
+              </Reveal>
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
 
-        {/* ПОСЛЕСЛОВИЕ: о чём альбом + подпись */}
+        {/* ПОСЛЕСЛОВИЕ / 03 — вопрос в левой колонке, ответ и подпись справа */}
         <section
           id="afterword"
           aria-labelledby="afterword-title"
-          className="relative pb-20 pt-4 sm:pb-28 sm:pt-6"
+          className="relative py-20 sm:py-28"
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <Reveal>
-              <div className="glass-card halo-glow relative isolate overflow-hidden rounded-[2rem] p-6 sm:p-10 lg:p-14">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -right-24 -top-24 -z-10 size-[28rem] rounded-full bg-accent/[0.14] blur-3xl"
-                />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -bottom-24 -left-24 -z-10 size-[24rem] rounded-full bg-halo/[0.08] blur-3xl"
-                />
-
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-halo">
-                  Послесловие / 03
-                </p>
-                <h2
+            <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-8">
+              <Reveal className="min-w-0 lg:col-span-4">
+                <SectionIntro
                   id="afterword-title"
-                  className="mt-4 font-display text-2xl font-semibold leading-snug sm:text-3xl lg:text-[2.5rem] lg:leading-[1.15]"
-                >
-                  {releaseStory.afterword}
-                </h2>
+                  eyebrow="Послесловие / 03"
+                  title={releaseStory.afterwordQuestion}
+                  meta={
+                    <>
+                      {siteConfig.artistName} · {release.type} · {release.year}
+                    </>
+                  }
+                />
+              </Reveal>
 
-                <div className="mt-8 border-t border-white/10 pt-6">
-                  <p className="font-display text-lg font-medium leading-relaxed text-text sm:text-2xl sm:leading-relaxed">
-                    {releaseStory.signature.map((line, index) => (
-                      <span
-                        key={line}
-                        className={
-                          index === 0
-                            ? "block font-mono text-[11px] font-normal uppercase tracking-[0.28em] text-accent sm:text-xs"
-                            : "block"
-                        }
-                      >
-                        {line}
-                      </span>
-                    ))}
-                  </p>
-                </div>
+              <Reveal delay={0.06} className="min-w-0 lg:col-span-7 lg:col-start-6">
+                <div className="glass-card halo-glow relative isolate overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute -right-24 -top-24 -z-10 size-[28rem] rounded-full bg-accent/[0.14] blur-3xl"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-24 -left-24 -z-10 size-[24rem] rounded-full bg-halo/[0.08] blur-3xl"
+                  />
 
-                <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                  <Link
-                    href="/music#player"
-                    className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-accent px-7 py-4 text-sm font-semibold text-white shadow-[0_14px_48px_-14px_rgb(225_29_72/0.9)] transition-all hover:bg-accent/90 sm:w-auto sm:text-base"
-                  >
-                    <span
-                      aria-hidden
-                      className="grid size-7 shrink-0 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover:scale-110"
+                  <Quote
+                    className="size-7 text-accent/70 sm:size-8"
+                    aria-hidden
+                  />
+                  <blockquote className="mt-4 text-pretty font-display text-lg font-medium leading-relaxed text-text sm:text-2xl sm:leading-[1.5]">
+                    {releaseStory.afterword}
+                  </blockquote>
+
+                  <div className="mt-8 border-t border-white/10 pt-6">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-accent sm:text-xs">
+                      {releaseStory.signature[0]}
+                    </p>
+                    <p className="mt-2 font-display text-lg font-medium leading-relaxed text-halo sm:text-2xl sm:leading-relaxed">
+                      {releaseStory.signature.slice(1).map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </p>
+                  </div>
+
+                  <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                    <Link
+                      href="/music#player"
+                      className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-accent px-7 py-4 text-sm font-semibold text-white shadow-[0_14px_48px_-14px_rgb(225_29_72/0.9)] transition-all hover:bg-accent/90 sm:w-auto sm:text-base"
                     >
-                      <Play className="ml-0.5 size-3.5 fill-current" />
-                    </span>
-                    Слушать в плеере
-                  </Link>
-                  <Link
-                    href="/music"
-                    className="glass-card inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-4 text-sm font-medium text-text transition-colors hover:border-halo/30 hover:text-halo sm:w-auto"
-                  >
-                    <ArrowLeft className="size-4 text-halo" aria-hidden />
-                    К странице музыки
-                  </Link>
+                      <span
+                        aria-hidden
+                        className="grid size-7 shrink-0 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover:scale-110"
+                      >
+                        <Play className="ml-0.5 size-3.5 fill-current" />
+                      </span>
+                      Слушать в плеере
+                    </Link>
+                    <Link
+                      href="/music"
+                      className="glass-card inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-4 text-sm font-medium text-text transition-colors hover:border-halo/30 hover:text-halo sm:w-auto"
+                    >
+                      <ArrowLeft className="size-4 text-halo" aria-hidden />
+                      К странице музыки
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
           </div>
         </section>
       </main>

@@ -20,12 +20,6 @@ export default function Sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${siteUrl}/music/red-hood`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
       url: `${siteUrl}/about`,
       lastModified,
       changeFrequency: "monthly",
