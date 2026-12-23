@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { withBasePath } from "@/lib/site";
 
 type PlatformIconProps = {
   /** id площадки из musicPlatforms (lib/site.ts). */
@@ -7,11 +8,73 @@ type PlatformIconProps = {
 };
 
 /**
+ * Логотипы из public/images: это одноцветные SVG-плитки с вырезанным знаком.
+ * Используем их как CSS-маску: нижний слой — цвет знака, верхний — фирменная
+ * заливка плитки (цвет или градиент). Так логотип получает бренд-цвет и
+ * остаётся чётким на любом размере, без внешних запросов.
+ */
+const MASK_LOGOS: Record<
+  string,
+  {
+    src: string;
+    /** Цвет самого знака (виден в «вырезе» маски). */
+    glyph: string;
+    /** Заливка плитки вокруг знака. */
+    tile: string;
+  }
+> = {
+  "yandex-music": {
+    src: "/images/yandexmusik.svg",
+    glyph: "#0B0B0F",
+    tile: "#FFD21E",
+  },
+  "kion-music": {
+    src: "/images/kion.svg",
+    glyph: "#FFFFFF",
+    tile: "linear-gradient(135deg, #A855F7 0%, #EC4899 100%)",
+  },
+  "vk-music": {
+    src: "/images/vk_3991720.svg",
+    glyph: "#FFFFFF",
+    tile: "linear-gradient(135deg, #2B8BFF 0%, #0066E6 100%)",
+  },
+};
+
+/**
  * Значки площадок для кнопок «Где слушать»: узнаваемые бренд-знаки
- * в скруглённой плитке. Инлайновые SVG — без внешних запросов и работают
- * в статическом экспорте.
+ * в скруглённой плитке. «Яндекс Музыка», КИОН и VK Музыка — из SVG-файлов
+ * в public/images, остальные — инлайновые SVG.
  */
 export default function PlatformIcon({ id, className }: PlatformIconProps) {
+  const logo = MASK_LOGOS[id];
+
+  if (logo) {
+    const maskStyle: CSSProperties = {
+      background: logo.tile,
+      WebkitMaskImage: `url("${withBasePath(logo.src)}")`,
+      maskImage: `url("${withBasePath(logo.src)}")`,
+      WebkitMaskSize: "100% 100%",
+      maskSize: "100% 100%",
+      WebkitMaskRepeat: "no-repeat",
+      maskRepeat: "no-repeat",
+      WebkitMaskPosition: "center",
+      maskPosition: "center",
+    };
+
+    return (
+      <span
+        aria-hidden
+        className={`relative block shrink-0 overflow-hidden rounded-[26%] ${className ?? ""}`}
+      >
+        <span
+          className="absolute inset-0"
+          style={{ background: logo.glyph }}
+        />
+        <span className="absolute inset-0" style={maskStyle} />
+      </span>
+    );
+  }
+
   const shape = ICONS[id] ?? <GenericIcon />;
 
   return (
@@ -26,20 +89,7 @@ export default function PlatformIcon({ id, className }: PlatformIconProps) {
   );
 }
 
-const YANDEX_TILE = (
-  <>
-    <rect width="24" height="24" rx="6" fill="#FFD21E" />
-    <path
-      fill="#0B0B0F"
-      fillRule="evenodd"
-      d="M15.3 5.5h-4.1C8 5.5 6.1 7.2 6.1 9.7c0 2 1.2 3.4 3 4L5.8 18.5h3.5l2.9-4.4h3.1V5.5Zm-2.9 2.3h-1.2c-1.3 0-2.2.8-2.2 2s.9 2 2.2 2h1.2V7.8Z"
-    />
-    <path fill="#0B0B0F" d="M15.3 5.5h3v13h-3z" />
-  </>
-);
-
 const ICONS: Record<string, ReactNode> = {
-  "yandex-music": YANDEX_TILE,
   "yandex-playlist": (
     <>
       <rect width="24" height="24" rx="6" fill="#FFD21E" />
@@ -54,15 +104,6 @@ const ICONS: Record<string, ReactNode> = {
         stroke="#0B0B0F"
         strokeWidth="2"
         strokeLinecap="round"
-      />
-    </>
-  ),
-  "vk-music": (
-    <>
-      <rect width="24" height="24" rx="6" fill="#0077FF" />
-      <path
-        fill="#FFFFFF"
-        d="M4.4 8.2c.25 4.7 2.5 7.6 5.35 7.6h1.95V8.2h-2.2v4.5c-.95-.6-1.8-2.2-2.1-4.5H4.4Zm9.4 0v7.6h2.15v-2.35l.8-.9 2.05 3.25h2.55l-3.1-4.6 2.8-3h-2.55l-2.55 2.9V8.2h-2.15Z"
       />
     </>
   ),
@@ -81,26 +122,6 @@ const ICONS: Record<string, ReactNode> = {
         strokeWidth="1.9"
         strokeLinecap="round"
       />
-    </>
-  ),
-  "kion-music": (
-    <>
-      <defs>
-        <linearGradient id="fg-kion" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#A855F7" />
-          <stop offset="1" stopColor="#EC4899" />
-        </linearGradient>
-      </defs>
-      <rect width="24" height="24" rx="6" fill="url(#fg-kion)" />
-      <path
-        d="M8 6.6v10.8M16.4 6.6 9.6 12l6.8 5.4"
-        fill="none"
-        stroke="#FFFFFF"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="17.6" cy="7.6" r="1.2" fill="#FFFFFF" />
     </>
   ),
   "apple-music": (
