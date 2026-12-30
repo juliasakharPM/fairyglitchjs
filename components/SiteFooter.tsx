@@ -23,9 +23,9 @@ export default function SiteFooter() {
               className="-mr-[0.35em] font-display text-base font-semibold tracking-[0.35em] sm:text-lg"
             />
           </Link>
+          {/* TODO: content — заменить на согласованную подпись. */}
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            {siteConfig.tagline}. Музыка, визуал и миры, собранные из
-            фрагментов.
+            {siteConfig.tagline}. Музыка и визуал.
           </p>
         </div>
 

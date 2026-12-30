@@ -6,8 +6,8 @@ import { getGalleryItems, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Галерея",
-  description:
-    "Кадры и образы FAIRYGLITCH.JS: портреты, обложки и визуальный код мира без названия.",
+  // TODO: content — заменить на согласованное описание (см. content/AUDIT.md).
+  description: "Галерея FAIRYGLITCH.JS: кадры и обложки.",
   path: "/gallery",
 });
 
@@ -17,10 +17,11 @@ export default function GalleryPage() {
 
   return (
     <main id="main" className="relative overflow-x-clip pb-24 sm:pb-32">
+      {/* TODO: content — описание раздела заменено нейтральной заглушкой. */}
       <PageHeader
         eyebrow="Галерея / 03"
         title="Галерея"
-        description="Пространство для новых образов. Слоты уже готовы — фотографии появятся здесь позже."
+        description="Слоты для будущих кадров. Фотографии появятся здесь позже."
         meta={
           <p className="flex shrink-0 items-center gap-2 self-start font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
             <Sparkles className="size-3.5 text-accent" aria-hidden />

@@ -14,8 +14,8 @@ import {
 
 export const metadata: Metadata = pageMetadata({
   title: "Обо мне",
-  description:
-    "FAIRYGLITCH.JS: манифест, метод и то, как поддержать мир без названия.",
+  // TODO: content — заменить на согласованное описание (см. content/AUDIT.md).
+  description: "FAIRYGLITCH.JS: манифест, поддержка проекта и контакты.",
   path: "/about",
 });
 
@@ -127,9 +127,9 @@ export default function AboutPage() {
                 <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.05] sm:text-4xl">
                   Поддержать <span className="text-halo">проект</span>
                 </h2>
+                {/* TODO: content — заменить на согласованный текст. */}
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-                  Если хочется, чтобы мир без названия продолжал собираться:
-                  чаевые, ссылки и QR-код для быстрой оплаты — здесь.
+                  Ссылки для поддержки проекта и QR-код появятся здесь позже.
                 </p>
 
                 {supportLinks.length > 0 ? (

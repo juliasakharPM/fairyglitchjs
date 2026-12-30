@@ -4,6 +4,7 @@ import { fontDisplay, fontMono, fontSans } from "@/lib/fonts";
 import { getOgImage } from "@/lib/seo";
 import { siteConfig, siteUrl, withBasePath } from "@/lib/site";
 import HaloCursor from "@/components/HaloCursor";
+import RouteGlitch from "@/components/RouteGlitch";
 import ScrollProgress from "@/components/ScrollProgress";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
@@ -91,6 +92,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <ScrollProgress />
         <HaloCursor />
         <SiteNav />
+        <RouteGlitch />
         {children}
         <SiteFooter />
         <YandexMetrika />

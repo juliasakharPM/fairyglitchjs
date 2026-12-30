@@ -12,6 +12,7 @@ import {
 import ArtImage from "@/components/ArtImage";
 import GlitchText from "@/components/GlitchText";
 import HeroBackdrop from "@/components/HeroBackdrop";
+import RandomReality from "@/components/RandomReality";
 import Reveal from "@/components/Reveal";
 import RibbonsCanvas from "@/components/RibbonsCanvas";
 import {
@@ -136,7 +137,8 @@ export default function HomePage() {
       label: socials.vk.label,
       handle: socials.vk.handle,
       href: buildUtmLink(socials.vk.href, "social", "vk"),
-      description: "Сообщество, анонсы и визуальные эксперименты.",
+      // TODO: content — заменить на согласованное описание (см. content/AUDIT.md).
+      description: "Сообщество FAIRYGLITCH.JS во «ВКонтакте».",
       icon: Users,
       stat: {
         label: "Подписчики",
@@ -148,7 +150,8 @@ export default function HomePage() {
       label: socials.telegram.label,
       handle: socials.telegram.handle,
       href: buildUtmLink(socials.telegram.href, "social", "telegram"),
-      description: "Короткие сигналы: тексты, кадры, ссылки на релизы.",
+      // TODO: content
+      description: "Telegram-канал FAIRYGLITCH.JS.",
       icon: Send,
       stat: null,
     },
@@ -157,7 +160,8 @@ export default function HomePage() {
       label: socials.instagram.label,
       handle: socials.instagram.handle,
       href: buildUtmLink(socials.instagram.href, "social", "instagram"),
-      description: "Визуальный код: кадры, обложки и настроение мира.",
+      // TODO: content
+      description: "Страница FAIRYGLITCH.JS в Instagram.",
       icon: Instagram,
       stat: null,
     },
@@ -275,6 +279,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* СЛУЧАЙНАЯ РЕАЛЬНОСТЬ — seed + трек + фрагмент, shareable URL */}
+        <RandomReality />
+
         {/* МАНИФЕСТ — текстовый разворот без портрета */}
         <section
           id="manifesto"
@@ -372,10 +379,10 @@ export default function HomePage() {
               <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
                 Новое <span className="text-muted">и скорое</span>
               </h2>
+              {/* TODO: content — заменить на согласованный текст (см. content/AUDIT.md). */}
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                Свежий релиз и следующая глава. Нажмите на «Красный капюшон»,
-                чтобы прочитать историю релиза и трек-лист. Плеер и все
-                площадки — на странице музыки.
+                Релиз «Красный капюшон» и предстоящий релиз. Плеер и площадки —
+                на странице музыки.
               </p>
             </Reveal>
 
@@ -507,9 +514,9 @@ export default function HomePage() {
                 Найти меня
                 <span className="text-muted"> можно здесь</span>
               </h2>
+              {/* TODO: content */}
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-                Музыка, визуал и редкие вести из мира без названия. Без шума — только
-                сигналы.
+                Социальные сети и площадки FAIRYGLITCH.JS.
               </p>
             </Reveal>
 

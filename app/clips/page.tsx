@@ -7,18 +7,19 @@ import { clipSlots } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Клипы",
-  description:
-    "Клипы FAIRYGLITCH.JS — вертикальные видео из мира без названия, собранные из света, глитча и красного акцента. Премьеры скоро.",
+  // TODO: content — заменить на согласованное описание (см. content/AUDIT.md).
+  description: "Клипы FAIRYGLITCH.JS. Видео появятся в этом разделе позже.",
   path: "/clips",
 });
 
 export default function ClipsPage() {
   return (
     <main id="main" className="relative overflow-x-clip pb-24 sm:pb-32">
+      {/* TODO: content — описание раздела заменено нейтральной заглушкой. */}
       <PageHeader
         eyebrow="Клипы / 02"
         title="Клипы"
-        description="Короткие видео из мира без названия: вертикальные истории, собранные из света, глитча и красного акцента. Слоты уже готовы — премьеры появятся здесь позже."
+        description="Раздел клипов. Слоты уже готовы — видео появятся здесь позже."
         meta={
           <p className="flex shrink-0 items-center gap-2 self-start font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
             <Clapperboard className="size-3.5 text-accent" aria-hidden />
