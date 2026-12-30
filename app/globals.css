@@ -209,40 +209,6 @@
   }
 }
 
-@keyframes route-glitch {
-  0% {
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  70% {
-    opacity: 0.75;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes route-glitch-slice {
-  0% {
-    transform: translate3d(-14%, 0, 0) scaleY(0.6);
-    opacity: 0;
-  }
-  22% {
-    transform: translate3d(9%, 0, 0) scaleY(1.2);
-    opacity: 0.8;
-  }
-  55% {
-    transform: translate3d(-5%, 0, 0) scaleY(0.9);
-    opacity: 0.55;
-  }
-  100% {
-    transform: translate3d(14%, 0, 0) scaleY(1);
-    opacity: 0;
-  }
-}
-
 @keyframes glitch-hover-b {
   0%,
   100% {
@@ -483,19 +449,6 @@
     text-shadow: 2px 0 rgb(225 29 72 / 0.45);
   }
 
-  /* Глитч-переход между страницами (RouteGlitch), ~0.42 c. */
-  .route-glitch {
-    animation: route-glitch 420ms ease-out both;
-  }
-
-  .route-glitch-slice {
-    animation: route-glitch-slice 420ms steps(2, end) both;
-  }
-
-  .route-glitch-veil {
-    animation: route-glitch 420ms ease-out both;
-  }
-
   .glitch-hover:hover::before,
   .glitch-hover:focus-visible::before {
     animation: glitch-hover-a 0.62s steps(1, end) both;
@@ -663,10 +616,6 @@
   .glitch-hover::before,
   .glitch-hover::after {
     display: none;
-  }
-
-  .route-glitch {
-    display: none !important;
   }
 
   .marquee-track,

@@ -12,7 +12,6 @@ import {
 import ArtImage from "@/components/ArtImage";
 import GlitchText from "@/components/GlitchText";
 import HeroBackdrop from "@/components/HeroBackdrop";
-import RandomReality from "@/components/RandomReality";
 import Reveal from "@/components/Reveal";
 import RibbonsCanvas from "@/components/RibbonsCanvas";
 import {
@@ -278,9 +277,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-        {/* СЛУЧАЙНАЯ РЕАЛЬНОСТЬ — seed + трек + фрагмент, shareable URL */}
-        <RandomReality />
 
         {/* МАНИФЕСТ — текстовый разворот без портрета */}
         <section
