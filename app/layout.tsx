@@ -84,6 +84,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
         >
           Перейти к содержимому
         </a>
+        <noscript>
+          {/* Без JS анимации появления не запустятся — показываем блоки сразу. */}
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <ScrollProgress />
         <HaloCursor />
         <SiteNav />

@@ -596,6 +596,13 @@
     scroll-behavior: auto;
   }
 
+  /* Страховка: блоки с появлением при скролле видны сразу, ещё до гидратации
+     и независимо от того, сработал ли IntersectionObserver. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {
